@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-19
+
+### Added
+
+- Link to the project page in Settings under Info & Update.
+
+### Fixed
+
+- Prevented entries created within the same millisecond from overwriting one
+  another, including when a stopwatch starts a new round.
+- Prevented duplicate Last Time and Stopwatch list entries when database
+  updates and item creation overlap.
+
+### Security
+
+- Updated vulnerable dependencies, including Angular CLI and build tooling,
+  Vite, and Vitest.
+- Removed `git-rev-sync` and its vulnerable transitive dependency on `glob`.
+
 ## [2.0.0] - 2026-09-12
 
 ### Added
