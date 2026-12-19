@@ -17,18 +17,24 @@
  * with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+const { execFileSync } = require('node:child_process');
 const fs = require('fs');
 const path = require('path');
-const gitRevSync = require('git-rev-sync');
 
 const GV_FILE = 'src/environments/git-version';
 
 function getGitVersion() {
     try {
         if (fs.existsSync(path.join(process.cwd(), '.git'))) {
+            const [hash, commitDate] = execFileSync('git', ['log', '-1', '--format=%H%n%cI'], {
+                encoding: 'utf8',
+                stdio: ['ignore', 'pipe', 'ignore'],
+            })
+                .trim()
+                .split(/\r?\n/);
             return {
-                commit: gitRevSync.short(),
-                commit_date: gitRevSync.date(),
+                commit: hash.slice(0, 7),
+                commit_date: new Date(commitDate),
             };
         } else if (fs.existsSync(`./${GV_FILE}.json`)) {
             let gv = require(`./${GV_FILE}.json`);
